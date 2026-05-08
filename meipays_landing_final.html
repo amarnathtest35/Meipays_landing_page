@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meipays — Sell with confidence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-deep: #0d3d29;
+    --green-mid: #1a6f4e;
+    --green-light: #eaf5ee;
+    --green-accent: #2cc07a;
+    --cream: #f7f4ef;
+    --cream-dark: #ede9e1;
+    --sand: #c8b99a;
+    --ink: #1a1612;
+    --muted: #7a6f60;
+    --white: #ffffff;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-sans: 'DM Sans', sans-serif;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 24px;
+    --radius-pill: 999px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(247,244,239,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,185,154,0.3);
+  }
+  .nav-logo {
+    font-family: var(--font-sans); font-size: 22px; font-weight: 400;
+    color: var(--green-deep); letter-spacing: -0.5px;
+  }
+  .nav-logo strong { font-weight: 600; color: var(--green-mid); }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a { font-size: 14px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--green-deep); color: var(--white);
+    font-family: var(--font-sans); font-size: 14px; font-weight: 500;
+    padding: 10px 22px; border-radius: var(--radius-pill);
+    border: none; cursor: pointer; transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--green-mid); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 120px 24px 80px;
+    position: relative; overflow: hidden;
+    text-align: center;
+  }
+  .hero-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(44,192,122,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-bg-circle.c1 { width: 900px; height: 900px; top: -300px; left: 50%; transform: translateX(-50%); }
+  .hero-bg-circle.c2 { width: 500px; height: 500px; bottom: -100px; right: -150px; }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green-light); color: var(--green-mid);
+    font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
+    padding: 6px 16px; border-radius: var(--radius-pill);
+    border: 1px solid rgba(26,111,78,0.2);
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .eyebrow-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--green-accent);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .hero-headline {
+    font-family: var(--font-serif);
+    font-size: clamp(52px, 7vw, 88px);
+    line-height: 1.05;
+    color: var(--green-deep);
+    margin-bottom: 12px;
+    max-width: 820px;
+    animation: fadeUp 0.6s 0.1s ease both;
+    letter-spacing: -1px;
+  }
+  .hero-headline em {
+    font-style: italic; color: var(--green-mid);
+  }
+
+  .hero-sub {
+    font-size: clamp(17px, 2.2vw, 21px); font-weight: 300;
+    color: var(--muted); line-height: 1.65;
+    max-width: 540px; margin: 0 auto 48px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  /* ── WAITLIST FORM ── */
+  .waitlist-box {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: var(--radius-lg);
+    padding: 40px 48px;
+    max-width: 520px; width: 100%;
+    box-shadow: 0 8px 48px rgba(13,61,41,0.08), 0 1px 0 rgba(255,255,255,0.8) inset;
+    animation: fadeUp 0.6s 0.3s ease both;
+    position: relative; z-index: 1;
+  }
+  .waitlist-title {
+    font-size: 20px; font-weight: 600; color: var(--ink);
+    margin-bottom: 6px; letter-spacing: -0.3px;
+  }
+  .waitlist-desc {
+    font-size: 14px; color: var(--muted); margin-bottom: 24px; line-height: 1.5;
+  }
+  .form-row { display: flex; gap: 10px; margin-bottom: 12px; }
+  .form-input {
+    flex: 1;
+    font-family: var(--font-sans); font-size: 15px;
+    padding: 14px 18px;
+    border: 1.5px solid var(--cream-dark);
+    border-radius: var(--radius-sm);
+    background: var(--cream);
+    color: var(--ink);
+    transition: border-color 0.2s, background 0.2s;
+    outline: none;
+  }
+  .form-input::placeholder { color: #b0a490; }
+  .form-input:focus { border-color: var(--green-mid); background: var(--white); }
+
+  .form-select {
+    width: 100%; font-family: var(--font-sans); font-size: 15px;
+    padding: 14px 18px; margin-bottom: 12px;
+    border: 1.5px solid var(--cream-dark); border-radius: var(--radius-sm);
+    background: var(--cream); color: var(--ink);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 7L11 1' stroke='%237a6f60' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 18px center;
+    outline: none; cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .form-select:focus { border-color: var(--green-mid); }
+
+  .form-submit {
+    width: 100%; font-family: var(--font-sans); font-size: 16px; font-weight: 600;
+    padding: 16px; border: none; border-radius: var(--radius-sm);
+    background: var(--green-deep); color: var(--white);
+    cursor: pointer; transition: background 0.2s, transform 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .form-submit:hover { background: var(--green-mid); transform: translateY(-1px); }
+  .form-submit:active { transform: translateY(0); }
+  .form-submit svg { transition: transform 0.2s; }
+  .form-submit:hover svg { transform: translateX(3px); }
+
+  .form-privacy {
+    font-size: 12px; color: var(--muted); text-align: center; margin-top: 12px;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .form-privacy svg { flex-shrink: 0; }
+
+  .waitlist-count {
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 20px; padding-top: 20px;
+    border-top: 1px solid var(--cream-dark);
+  }
+  .count-avatars { display: flex; }
+  .count-avatars span {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--green-mid); color: var(--white);
+    font-size: 10px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid var(--white);
+    margin-left: -8px;
+  }
+  .count-avatars span:first-child { margin-left: 0; }
+  .count-avatars span:nth-child(2) { background: #2a5a40; }
+  .count-avatars span:nth-child(3) { background: #1a4f36; }
+  .count-text { font-size: 13px; color: var(--muted); }
+  .count-text strong { color: var(--ink); }
+
+  /* ── SUCCESS STATE ── */
+  .success-state {
+    display: none; text-align: center; padding: 20px 0;
+  }
+  .success-icon {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--green-light); margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    animation: scaleIn 0.4s ease;
+  }
+  @keyframes scaleIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .success-title { font-size: 22px; font-weight: 600; color: var(--green-deep); margin-bottom: 8px; }
+  .success-sub { font-size: 15px; color: var(--muted); }
+
+  /* ── TRUST STRIP ── */
+  .trust-strip {
+    display: flex; align-items: center; justify-content: center;
+    gap: 32px; flex-wrap: wrap;
+    padding: 24px 48px;
+    border-top: 1px solid var(--cream-dark);
+    border-bottom: 1px solid var(--cream-dark);
+    background: var(--white);
+  }
+  .trust-item { display: flex; align-items: center; gap: 10px; }
+  .trust-icon { width: 32px; height: 32px; background: var(--green-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .trust-label { font-size: 14px; font-weight: 500; color: var(--ink); }
+  .trust-divider { width: 1px; height: 24px; background: var(--cream-dark); }
+
+  /* ── HOW IT WORKS ── */
+  .section {
+    padding: 100px 48px;
+    max-width: 1140px; margin: 0 auto;
+  }
+  .section-tag {
+    font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--green-mid); margin-bottom: 16px;
+  }
+  .section-heading {
+    font-family: var(--font-serif);
+    font-size: clamp(36px, 4.5vw, 56px);
+    color: var(--green-deep); line-height: 1.1;
+    margin-bottom: 20px; letter-spacing: -0.5px;
+    max-width: 600px;
+  }
+  .section-sub {
+    font-size: 17px; font-weight: 300; color: var(--muted);
+    line-height: 1.65; max-width: 520px; margin-bottom: 60px;
+  }
+
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; background: var(--cream-dark);
+    border-radius: var(--radius-lg); overflow: hidden;
+    border: 1px solid var(--cream-dark);
+  }
+  .step-card {
+    background: var(--white); padding: 40px 32px;
+    position: relative;
+  }
+  .step-number {
+    font-family: var(--font-serif); font-size: 64px;
+    color: var(--green-light); line-height: 1;
+    margin-bottom: 20px; display: block;
+  }
+  .step-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--green-light); margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-title { font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+  .step-desc { font-size: 15px; font-weight: 300; color: var(--muted); line-height: 1.6; }
+
+  /* ── PRODUCT PREVIEW ── */
+  .preview-section {
+    background: var(--green-deep);
+    padding: 100px 48px;
+    position: relative; overflow: hidden;
+  }
+  .preview-inner { max-width: 1140px; margin: 0 auto; }
+  .preview-top {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 48px;
+  }
+  .preview-heading {
+    font-family: var(--font-serif);
+    font-size: clamp(36px, 4vw, 52px);
+    color: var(--white); line-height: 1.15; letter-spacing: -0.5px;
+  }
+  .preview-heading em { font-style: italic; color: var(--green-accent); }
+  .preview-sub { font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.6); max-width: 300px; line-height: 1.65; }
+
+  .preview-frame {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-lg);
+    padding: 3px;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+  }
+  .preview-inner-frame {
+    background: #f4f1ec;
+    border-radius: calc(var(--radius-lg) - 3px);
+    overflow: hidden;
+  }
+
+  /* Embedded dashboard (adapted from uploaded design) */
+  .db-wrap { display: flex; gap: 0; height: 380px; overflow: hidden; }
+  .db-sidebar-mini {
+    width: 130px; background: #faf9f6; border-right: 1px solid #f0ece4;
+    padding: 16px 10px; flex-shrink: 0;
+  }
+  .db-sidebar-mini-label { font-size: 8px; font-weight: 700; letter-spacing: 1px; color: #a09880; text-transform: uppercase; margin: 12px 0 6px 6px; }
+  .db-mini-item { font-size: 11px; color: #5a5040; padding: 6px 8px; border-radius: 6px; margin-bottom: 2px; display: flex; align-items: center; gap: 6px; }
+  .db-mini-item.active { background: #eaf5ee; color: #1a6f4e; font-weight: 500; }
+  .db-content { flex: 1; padding: 20px; overflow: hidden; }
+  .db-greeting-mini { font-size: 14px; font-weight: 500; color: #1a3a2e; margin-bottom: 2px; }
+  .db-subtext-mini { font-size: 10px; color: #8a7d6a; margin-bottom: 14px; }
+  .db-stats-mini { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 16px; }
+  .db-stat-mini { background: #faf9f6; border: 1px solid #f0ece4; border-radius: 8px; padding: 10px 8px; }
+  .db-stat-mini-label { font-size: 8px; color: #a09880; margin-bottom: 4px; }
+  .db-stat-mini-val { font-size: 15px; font-weight: 600; color: #1a3a2e; }
+  .db-stat-mini-sub { font-size: 8px; color: #8a7d6a; margin-top: 2px; }
+  .db-stat-mini-up { color: #1a6f4e; font-size: 8px; margin-top: 2px; }
+  .db-orders-mini table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .db-orders-mini th { font-size: 8px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #b0a490; text-align: left; padding: 4px 0; border-bottom: 1px solid #f0ece4; }
+  .db-orders-mini td { font-size: 10px; color: #3a3028; padding: 7px 0; border-bottom: 1px solid #f8f6f2; vertical-align: middle; }
+  .badge-mini { font-size: 8px; font-weight: 600; padding: 2px 7px; border-radius: 4px; display: inline-block; }
+  .badge-mini.awaiting { background: #fef3e2; color: #9a6200; }
+  .badge-mini.paid { background: #eaf5ee; color: #1a6f4e; }
+  .badge-mini.shipped { background: #e8f0fb; color: #1a4fa0; }
+  .db-header-mini { background: #fff; border-bottom: 1px solid #f0ece4; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
+  .db-logo-mini { font-size: 15px; font-weight: 400; color: #1a3a2e; }
+  .db-logo-mini strong { font-weight: 600; color: #1a6f4e; }
+  .db-create-mini { background: #1a6f4e; color: #fff; font-size: 10px; font-weight: 500; padding: 5px 11px; border-radius: 6px; }
+
+  /* ── FEATURES ── */
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;
+  }
+  .feature-card {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: var(--radius-md);
+    padding: 32px 28px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .feature-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(13,61,41,0.08); }
+  .feature-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--green-light); margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .feature-title { font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+  .feature-desc { font-size: 14px; font-weight: 300; color: var(--muted); line-height: 1.65; }
+
+  /* ── WHO IT'S FOR ── */
+  .audience-section {
+    background: var(--white);
+    padding: 100px 48px;
+    border-top: 1px solid var(--cream-dark);
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .audience-inner { max-width: 1140px; margin: 0 auto; }
+  .audience-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 32px; }
+  .audience-card {
+    border: 1px solid var(--cream-dark); border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .audience-card-top {
+    padding: 32px 32px 24px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .audience-emoji { font-size: 32px; margin-bottom: 16px; display: block; }
+  .audience-title { font-size: 20px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  .audience-sub { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .audience-list { padding: 24px 32px; display: flex; flex-direction: column; gap: 12px; }
+  .audience-list-item { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .check-icon { flex-shrink: 0; margin-top: 2px; color: var(--green-mid); }
+
+  /* ── CTA BOTTOM ── */
+  .cta-bottom {
+    padding: 100px 48px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-bottom-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #f0fdf6 0%, var(--cream) 50%, #e8f5ef 100%);
+    z-index: 0;
+  }
+  .cta-bottom-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+  .cta-bottom-heading {
+    font-family: var(--font-serif);
+    font-size: clamp(40px, 5vw, 64px);
+    color: var(--green-deep); margin-bottom: 16px; letter-spacing: -0.5px; line-height: 1.1;
+  }
+  .cta-bottom-sub { font-size: 18px; font-weight: 300; color: var(--muted); margin-bottom: 40px; line-height: 1.65; }
+  .cta-form-row { display: flex; gap: 10px; max-width: 440px; margin: 0 auto; }
+  .cta-input {
+    flex: 1; font-family: var(--font-sans); font-size: 15px;
+    padding: 15px 20px; border: 1.5px solid var(--cream-dark);
+    border-radius: var(--radius-sm); background: var(--white);
+    color: var(--ink); outline: none;
+    transition: border-color 0.2s;
+  }
+  .cta-input::placeholder { color: #b0a490; }
+  .cta-input:focus { border-color: var(--green-mid); }
+  .cta-btn {
+    background: var(--green-deep); color: var(--white);
+    font-family: var(--font-sans); font-size: 15px; font-weight: 600;
+    padding: 15px 28px; border: none; border-radius: var(--radius-sm);
+    cursor: pointer; white-space: nowrap; transition: background 0.2s;
+  }
+  .cta-btn:hover { background: var(--green-mid); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-deep); color: rgba(255,255,255,0.6);
+    padding: 48px; display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .footer-logo { font-family: var(--font-sans); font-size: 18px; font-weight: 400; color: var(--white); }
+  .footer-logo strong { font-weight: 600; }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a { font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-copy { font-size: 13px; }
+
+  /* ── ANIMATIONS ── */
+  .platform-rotate {
+    display: inline-block; position: relative;
+    color: var(--green-mid);
+  }
+  .platform-word {
+    display: inline-block;
+    position: absolute; left: 0; top: 0;
+    opacity: 0; transform: translateY(12px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    white-space: nowrap; pointer-events: none;
+    font-style: italic;
+  }
+  .platform-word.active {
+    opacity: 1; transform: translateY(0); position: relative;
+  }
+  .hero-dot { color: var(--green-mid); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    .waitlist-box { padding: 28px 24px; }
+    .form-row { flex-direction: column; }
+    .trust-strip { padding: 20px; gap: 16px; }
+    .trust-divider { display: none; }
+    .section { padding: 60px 24px; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .audience-grid { grid-template-columns: 1fr; }
+    .preview-section { padding: 60px 24px; }
+    .preview-top { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .cta-form-row { flex-direction: column; }
+    footer { flex-direction: column; padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Mei<strong>pays</strong></div>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#who">Who it's for</a>
+  </div>
+  <a href="#waitlist-form" class="nav-cta">Join waitlist →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="waitlist">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+
+  <div class="hero-eyebrow">
+    <span class="eyebrow-dot"></span>
+    Now accepting early access
+  </div>
+
+  <h1 class="hero-headline">
+    Sell on <span class="platform-rotate"><span class="platform-word active">WhatsApp</span><span class="platform-word">Instagram</span><span class="platform-word">Meesho</span></span><span class="hero-dot">.</span><br>
+    Get paid <em>safely.</em>
+  </h1>
+
+  <p class="hero-sub">
+    Meipays holds the buyer's payment in escrow until delivery is confirmed — so you never get cheated, and buyers never lose money.
+  </p>
+
+  <!-- WAITLIST FORM -->
+  <div class="waitlist-box" id="waitlist-form">
+    <div id="form-view">
+      <div class="waitlist-title">Join the waitlist 🎉</div>
+      <div class="waitlist-desc">Be first to know when we launch. No spam, ever.</div>
+
+      <div class="form-row">
+        <input type="text" id="wl-name" class="form-input" placeholder="Your name" required>
+        <input type="text" id="wl-city" class="form-input" placeholder="City" required>
+      </div>
+      <input type="tel" id="wl-phone" class="form-input" placeholder="WhatsApp number *" style="width:100%;margin-bottom:12px;" required>
+      <input type="email" id="wl-email" class="form-input" placeholder="Email address (optional)" style="width:100%;margin-bottom:12px;">
+
+      <select id="wl-role" class="form-select">
+        <option value="" disabled selected>I am a…</option>
+        <option value="seller">Seller — I sell on WhatsApp / Instagram</option>
+        <option value="buyer">Buyer — I buy from social commerce sellers</option>
+        <option value="both">Both buyer and seller</option>
+        <option value="reseller">Reseller / Drop-shipper</option>
+        <option value="other">Something else</option>
+      </select>
+
+      <button class="form-submit" onclick="handleSubmit()">
+        Reserve my spot
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <div class="form-privacy">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M8 1L3 3.5V8c0 3 2.5 5 5 6 2.5-1 5-3 5-6V3.5L8 1Z" stroke="#7a6f60" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        Your info is private. We'll never share it.
+      </div>
+
+      <div class="waitlist-count">
+        <div class="count-avatars">
+          <span>PR</span><span>KN</span><span>SA</span>
+        </div>
+        <div class="count-text"><strong>340+ sellers</strong> already on the waitlist</div>
+      </div>
+    </div>
+
+    <div class="success-state" id="success-view">
+      <div class="success-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M5 12L10 17L19 8" stroke="#1a6f4e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="success-title">You're on the list! 🎉</div>
+      <div class="success-sub">We'll reach out on WhatsApp when early access opens.<br>Tell your seller friends!</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-item">
+    <div class="trust-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6V12C4 16.4 7.6 20.5 12 22C16.4 20.5 20 16.4 20 12V6L12 2Z" stroke="#1a6f4e" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12L11 14L15 10" stroke="#1a6f4e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <span class="trust-label">Buyer money held in escrow</span>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <div class="trust-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1a6f4e" stroke-width="1.5"/><path d="M12 8V12L14.5 14.5" stroke="#1a6f4e" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </div>
+    <span class="trust-label">Instant payout on confirmation</span>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <div class="trust-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2" stroke="#1a6f4e" stroke-width="1.5"/><path d="M3 10H21" stroke="#1a6f4e" stroke-width="1.5"/></svg>
+    </div>
+    <span class="trust-label">UPI payments supported</span>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <div class="trust-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M8 12L11 15L16 9" stroke="#1a6f4e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#1a6f4e" stroke-width="1.5"/></svg>
+    </div>
+    <span class="trust-label">Only 2% fee per transaction</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section reveal" id="how">
+  <div class="section-tag">How it works</div>
+  <h2 class="section-heading">Three steps to a safe sale</h2>
+  <p class="section-sub">No more payment screenshots, no more trust issues. Meipays sits in the middle and makes everyone whole.</p>
+
+  <div class="steps-grid">
+    <div class="step-card">
+      <span class="step-number">01</span>
+      <div class="step-title">Seller creates a link</div>
+      <p class="step-desc">Generate a secure Meipays payment link for your product in under 30 seconds. Share it on WhatsApp, Instagram, or anywhere.</p>
+    </div>
+    <div class="step-card">
+      <span class="step-number">02</span>
+      <div class="step-title">Buyer pays via UPI</div>
+      <p class="step-desc">The buyer pays safely via UPI. Funds are held by Meipays — not released to the seller until delivery is confirmed.</p>
+    </div>
+    <div class="step-card">
+      <span class="step-number">03</span>
+      <div class="step-title">Confirm & release</div>
+      <p class="step-desc">Once the buyer confirms they received the item, the payment is instantly released to the seller's bank account.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT PREVIEW -->
+<div class="preview-section">
+  <div class="preview-inner">
+    <div class="preview-top">
+      <div>
+        <div class="preview-heading">Your seller dashboard.<br><em>Everything in one place.</em></div>
+      </div>
+      <p class="preview-sub">Track orders, manage payouts, and see your growth — built for sellers who move fast.</p>
+    </div>
+    <div class="preview-frame">
+      <div class="preview-inner-frame">
+        <div class="db-header-mini">
+          <span class="db-logo-mini">Mei<strong>pays</strong></span>
+          <span class="db-create-mini">+ Create escrow link</span>
+        </div>
+        <div class="db-wrap">
+          <div class="db-sidebar-mini">
+            <div class="db-sidebar-mini-label">Main</div>
+            <div class="db-mini-item active">
+              <svg width="10" height="10" viewBox="0 0 16 16" fill="#1a6f4e"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>
+              Overview
+            </div>
+            <div class="db-mini-item">
+              <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="#a09880" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><line x1="8" y1="5" x2="8" y2="11"/><line x1="5" y1="8" x2="11" y2="8"/></svg>
+              New escrow link
+            </div>
+            <div class="db-mini-item">
+              <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="#a09880" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><line x1="2" y1="6" x2="14" y2="6"/></svg>
+              All orders
+            </div>
+            <div class="db-sidebar-mini-label">Money</div>
+            <div class="db-mini-item">
+              <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="#a09880" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><line x1="8" y1="5" x2="8" y2="11"/></svg>
+              Payouts
+            </div>
+            <div class="db-sidebar-mini-label">Account</div>
+            <div class="db-mini-item">
+              <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="#a09880" stroke-width="1.5"><circle cx="8" cy="6" r="3"/><path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/></svg>
+              Profile & KYC
+            </div>
+          </div>
+          <div class="db-content">
+            <div class="db-greeting-mini">Good morning, Sana 👋</div>
+            <div class="db-subtext-mini">2 orders need attention today</div>
+            <div class="db-stats-mini">
+              <div class="db-stat-mini">
+                <div class="db-stat-mini-label">In escrow</div>
+                <div class="db-stat-mini-val">₹14,200</div>
+                <div class="db-stat-mini-sub">3 active orders</div>
+              </div>
+              <div class="db-stat-mini">
+                <div class="db-stat-mini-label">Est. payout</div>
+                <div class="db-stat-mini-val">₹13,916</div>
+                <div class="db-stat-mini-sub">After 2% fee</div>
+              </div>
+              <div class="db-stat-mini">
+                <div class="db-stat-mini-label">Released this month</div>
+                <div class="db-stat-mini-val">₹37,730</div>
+                <div class="db-stat-mini-up">↑ 24% vs last month</div>
+              </div>
+              <div class="db-stat-mini">
+                <div class="db-stat-mini-label">Disputes</div>
+                <div class="db-stat-mini-val">0</div>
+                <div class="db-stat-mini-sub">Clean record ✓</div>
+              </div>
+            </div>
+            <div class="db-orders-mini">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:14%">Order</th>
+                    <th style="width:22%">Buyer</th>
+                    <th style="width:24%">Item</th>
+                    <th style="width:16%">Paid</th>
+                    <th style="width:16%">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="color:#a09880">#MP-1043</td>
+                    <td>Kavya N.<br><span style="font-size:8px;color:#b0a490">via WhatsApp</span></td>
+                    <td>Silk top (S)</td>
+                    <td style="color:#a09880">—</td>
+                    <td><span class="badge-mini awaiting">Awaiting</span></td>
+                  </tr>
+                  <tr>
+                    <td style="color:#a09880">#MP-1042</td>
+                    <td>Priya K.<br><span style="font-size:8px;color:#b0a490">via Instagram</span></td>
+                    <td>Blue kurta (M)</td>
+                    <td>₹2,400</td>
+                    <td><span class="badge-mini paid">Paid</span></td>
+                  </tr>
+                  <tr>
+                    <td style="color:#a09880">#MP-1041</td>
+                    <td>Rajan M.<br><span style="font-size:8px;color:#b0a490">via WhatsApp</span></td>
+                    <td>Salwar set (XL)</td>
+                    <td>₹3,100</td>
+                    <td><span class="badge-mini paid">Paid</span></td>
+                  </tr>
+                  <tr>
+                    <td style="color:#a09880">#MP-1040</td>
+                    <td>Nila S.<br><span style="font-size:8px;color:#b0a490">via Instagram</span></td>
+                    <td>Emb. dupatta</td>
+                    <td>₹1,800</td>
+                    <td><span class="badge-mini shipped">Shipped</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section reveal" id="features">
+  <div class="section-tag">Features</div>
+  <h2 class="section-heading">Built for India's social sellers</h2>
+  <p class="section-sub" style="margin-bottom: 48px;">Everything you need to sell confidently across WhatsApp, Instagram, and beyond.</p>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6V12C4 16.4 7.6 20.5 12 22C16.4 20.5 20 16.4 20 12V6L12 2Z" stroke="#1a6f4e" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="feature-title">Escrow protection</div>
+      <p class="feature-desc">Buyer funds are held securely until you confirm delivery. No more UPI disputes or payment fraud.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="#1a6f4e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="feature-title">Instant bank payouts</div>
+      <p class="feature-desc">Once the buyer confirms receipt, money lands directly in your bank account — no waiting, no friction.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2" stroke="#1a6f4e" stroke-width="1.5"/><path d="M3 10H21" stroke="#1a6f4e" stroke-width="1.5"/><circle cx="8" cy="15" r="1" fill="#1a6f4e"/></svg>
+      </div>
+      <div class="feature-title">UPI & WhatsApp native</div>
+      <p class="feature-desc">Generate a payment link in seconds and share it over WhatsApp. Buyers pay with any UPI app they already use.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 12L11 14L15 10M12 3C7 3 3 7 3 12S7 21 12 21S21 17 21 12S17 3 12 3Z" stroke="#1a6f4e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="feature-title">Verified seller profile</div>
+      <p class="feature-desc">Build trust with buyers through your Meipays verified badge — show your track record, dispute history, and ratings.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#1a6f4e" stroke-width="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="#1a6f4e" stroke-width="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="#1a6f4e" stroke-width="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="#1a6f4e" stroke-width="1.5"/></svg>
+      </div>
+      <div class="feature-title">Order dashboard</div>
+      <p class="feature-desc">See all your active orders, escrow balances, payouts, and shipment statuses in one clean dashboard.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="#1a6f4e" stroke-width="1.5"/><path d="M12 8V12L14.5 14.5" stroke="#1a6f4e" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="feature-title">Dispute resolution</div>
+      <p class="feature-desc">In the rare case of a disagreement, our team mediates fairly — protecting both buyers and sellers from fraud.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<div class="audience-section" id="who">
+  <div class="audience-inner">
+    <div class="reveal">
+      <div class="section-tag">Who it's for</div>
+      <h2 class="section-heading">Built for both sides of the deal</h2>
+      <p class="section-sub">Meipays protects sellers from fake UPI payments and buyers from undelivered goods.</p>
+    </div>
+    <div class="audience-grid reveal">
+      <div class="audience-card">
+        <div class="audience-card-top">
+          <span class="audience-emoji">🛍️</span>
+          <div class="audience-title">For sellers</div>
+          <div class="audience-sub">You work hard to build your store on WhatsApp and Instagram. Meipays makes sure you get paid every time.</div>
+        </div>
+        <div class="audience-list">
+          <div class="audience-list-item">
+            <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8L6.5 11.5L13 5" stroke="#1a6f4e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            No more fake payment screenshots
+          </div>
+          <div class="audience-list-item">
+            <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8L6.5 11.5L13 5" stroke="#1a6f4e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Payment confirmed before you ship
+          </div>
+          <div class="audience-list-item">
+            <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8L6.5 11.5L13 5" stroke="#1a6f4e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Professional buyer experience that builds trust
+          </div>
+          <div class="audience-list-item">
+            <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8L6.5 11.5L13 5" stroke="#1a6f4e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Only 2% fee — no setup costs, no subscription
+          </div>
+        </div>
+      </div>
+      <div class="audience-card">
+        <div class="audience-card-top">
+          <span class="audience-emoji">📦</span>
+          <div class="audience-title">For buyers</div>
+          <div class="audience-sub">You want to buy from your favourite Instagram seller without worrying whether your package will ever arrive.</div>
+        </div>
+        <div class="audience-list">
+          <div class="audience-list-item">
+            <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8L6.5 11.5L13 5" stroke="#1a6f4e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Your money is held — not given to seller yet
+          </div>
+          <div class="audience-list-item">
+            <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8L6.5 11.5L13 5" stroke="#1a6f4e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Full refund if item never arrives
+          </div>
+          <div class="audience-list-item">
+            <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8L6.5 11.5L13 5" stroke="#1a6f4e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Pay safely with UPI — no new apps to download
+          </div>
+          <div class="audience-list-item">
+            <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8L6.5 11.5L13 5" stroke="#1a6f4e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            See seller's verified badge before buying
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BOTTOM -->
+<section class="cta-bottom reveal" id="early-access">
+  <div class="cta-bottom-bg"></div>
+  <div class="cta-bottom-inner">
+    <h2 class="cta-bottom-heading">Ready to sell with confidence?</h2>
+    <p class="cta-bottom-sub">Join 340+ sellers already on the waitlist. Early access is limited.</p>
+    <div class="cta-form-row">
+      <input type="email" id="cta-email" class="cta-input" placeholder="Your email address">
+      <button class="cta-btn" onclick="handleCtaSubmit()">Join waitlist →</button>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:12px;">No spam. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Mei<strong>pays</strong></div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+    <a href="#">Twitter</a>
+  </div>
+  <div class="footer-copy">© 2025 Meipays. All rights reserved.</div>
+</footer>
+
+<script>
+  // Platform word rotation
+  const words = document.querySelectorAll('.platform-word');
+  let current = 0;
+  setInterval(() => {
+    words[current].classList.remove('active');
+    current = (current + 1) % words.length;
+    words[current].classList.add('active');
+  }, 2200);
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Waitlist form
+  function handleSubmit() {
+    const name = document.getElementById('wl-name').value.trim();
+    const phone = document.getElementById('wl-phone').value.trim();
+    const role = document.getElementById('wl-role').value;
+    if (!name) { alert('Please enter your name.'); return; }
+    if (!phone || phone.length < 10) { alert('Please enter a valid WhatsApp number.'); return; }
+    if (!role) { alert('Please tell us if you are a buyer or seller.'); return; }
+    document.getElementById('form-view').style.display = 'none';
+    document.getElementById('success-view').style.display = 'block';
+    document.getElementById('success-view').style.animation = 'fadeUp 0.4s ease both';
+  }
+
+  // CTA bottom form
+  function handleCtaSubmit() {
+    const email = document.getElementById('cta-email').value.trim();
+    if (!email || !email.includes('@')) { alert('Please enter a valid email.'); return; }
+    document.getElementById('cta-email').value = '';
+    const btn = event.target;
+    btn.textContent = '✓ You\'re on the list!';
+    btn.style.background = '#1a6f4e';
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
